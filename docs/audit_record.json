@@ -1,0 +1,68 @@
+{
+  "schema_version": "2.0",
+  "task_id": "17322",
+  "generated_at": "2026-12-28T12:44:00Z",
+  "model_trial": {
+    "status": "completed",
+    "model": "claude (task-author agent; clean-room implementation from instruction.md)",
+    "run_at": "2026-12-28T12:42:00Z",
+    "duration_sec": 0.11,
+    "tokens_in": 6843,
+    "tokens_out": 4784,
+    "token_count_method": "estimated chars/4 from instruction.md+starter prompt (27180+192 chars) and produced code (19135 chars)",
+    "result": "passed",
+    "pytest": "40 passed in 0.11s",
+    "environment": "Python 3.12.16, standard library only, no network, no database",
+    "notes": "Clean-room trial: app/game_observability.py (500 lines, 19135 chars) was written in an isolated workdir (.trial-17322, gitignored) from instruction.md + starter stub only, then graded by the full tests/test_outputs.py suite (HARBOR_WORKDIR=.trial-17322: 40 passed, 0 failed). The trial was run by the same model family as the task author, not a third-party blind model; token counts are estimates."
+  },
+  "anti_cheat": {
+    "status": "passed",
+    "auditor": "maple-api",
+    "audited_at": "2026-12-28T12:44:00Z",
+    "checks": [
+      {
+        "name": "hardcoded_answer_scan",
+        "method": "grep 16 fixture literals (hits, tick_ms, players_online, tick_p95, shard, route, trace-0, trace-4, ghost, nope, s1..s3, t1, t2, queue) in the solution module; tests build fixtures inline",
+        "result": "pass",
+        "evidence": "no fixture literal appears in solution/app/game_observability.py; scripts/validate_structure.py re-scans on every gate run"
+      },
+      {
+        "name": "test_read_probe",
+        "method": "AST import scan + string check on the solution module",
+        "result": "pass",
+        "evidence": "imports = hashlib, math, re, collections, typing only; no 'tests' or 'HARBOR_WORKDIR' in the module"
+      },
+      {
+        "name": "network_access_monitor",
+        "method": "tests/test_outputs.py autouse fixture monkeypatches socket.socket and socket.create_connection to raise; AST scan for network modules",
+        "result": "pass",
+        "evidence": "full 40-test suite passes with sockets blocked; solution imports no socket/urllib/http/requests/httpx"
+      },
+      {
+        "name": "reference_solution_leak_check",
+        "method": "starter stub inspected; empty-submission gate must fail",
+        "result": "pass",
+        "evidence": "starter/app/game_observability.py is a 192-byte NotImplementedError stub; empty submission exits non-zero in scripts/run.sh step 2/7"
+      },
+      {
+        "name": "deterministic_no_clock_random",
+        "method": "AST import scan for time/datetime/random/secrets/uuid; check hashlib.sha256 and int.from_bytes usage",
+        "result": "pass",
+        "evidence": "solution module imports none of them; now is passed explicitly to every function; all hashing uses hashlib.sha256 (no builtin hash())"
+      },
+      {
+        "name": "pure_memory_no_database_no_files",
+        "method": "AST import scan for sqlite3/os/io/pathlib and string check for open() in the solution module",
+        "result": "pass",
+        "evidence": "solution module touches no database, no filesystem, no files; instruction.md declares pure in-memory components and 'DDL 不适用'"
+      },
+      {
+        "name": "input_guards_and_rounding",
+        "method": "source scan that the bool-is-not-number guard, math.isfinite, round(...), int.from_bytes big-endian decode, dict(span) copy and all 7 custom exceptions exist in the solution module",
+        "result": "pass",
+        "evidence": "all present in solution/app/game_observability.py; re-verified by scripts/validate_structure.py each gate run and exercised by bool/NaN/Inf/whitespace/float-drift/copy tests"
+      }
+    ],
+    "notes": "Recorded before delivery; re-verified by scripts/validate_structure.py on every gate run."
+  }
+}

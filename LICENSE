@@ -1,0 +1,32 @@
+Task Environment License and Grant of Rights — Harbor task #17322
+
+Title: 游戏后端可观测性建设：带标签指标与直方图分桶、Prometheus 文本、父子 Span 追踪、日志关联与告警冷却、SLO 错误预算
+Author: maple-api (original work, authored 2026-12-27; strengthened 2026-12-28)
+Task package: instruction.md, task.yaml, milestones.json, starter/, solution/, tests/,
+scripts/, environment/, docs/, .github/
+
+Grant of rights
+---------------
+The author grants the buyer, on delivery, a worldwide, perpetual, irrevocable,
+royalty-free license to use, reproduce, modify, adapt, translate, merge, publish,
+distribute, sublicense and redistribute this task package and all derivative works,
+and to use it for AI model training and evaluation, including the processing of the
+task text, fixtures, tests and reference solution for training and benchmarking
+machine-learning models. No attribution is required. No warranty is provided; the
+package is supplied "as is".
+
+Data and third-party content
+----------------------------
+- No real production data, personally identifiable information, valid credentials,
+  secrets, or third-party content that may not be delivered are included.
+- All metric names, labels, trace ids, span ids, log messages, alert names and
+  timestamps are synthetic fixtures generated inside the tests at run time.
+- The package uses only the Python 3.12 standard library (PSF License) at runtime.
+  pytest (MIT), ruff (MIT), mypy (MIT) and PyYAML (MIT) are development/grading
+  tools only and are not redistributed as part of the deliverable code.
+
+Originality
+-----------
+All files in this package were written for this delivery and do not copy any
+third-party repository, problem statement or dataset. See docs/SOURCES.md and
+docs/PROVENANCE.md for details and traceability.

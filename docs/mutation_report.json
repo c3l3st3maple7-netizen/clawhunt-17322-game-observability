@@ -1,0 +1,1590 @@
+{
+  "task_id": "17322",
+  "python": "3.12.16",
+  "generated_at": "2026-12-28T12:50:38Z",
+  "elapsed_sec": 47.4,
+  "mutants": 148,
+  "killed": 148,
+  "kill_rate": 1.0,
+  "results": [
+    {
+      "label": "bool_accepted_as_number",
+      "description": "_require_number accepts bool True/False as a number",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_metrics_counter_validation_and_no_state_change",
+        "test_metrics_gauge_overwrite_and_validation",
+        "test_metrics_observe_validation_and_buckets_mismatch",
+        "test_tracer_constructor_validation",
+        "test_tracer_start_span_validation_and_order",
+        "test_log_emit_validation_and_record",
+        "test_log_query_filters_and_validation",
+        "test_log_error_rate_window_boundaries",
+        "test_alert_rule_validation",
+        "test_alert_state_machine_pending_firing_cooldown"
+      ]
+    },
+    {
+      "label": "bool_accepted_as_int",
+      "description": "_require_int accepts bool True/False as an integer",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_tracer_constructor_validation",
+        "test_slo_error_budget_validation_order"
+      ]
+    },
+    {
+      "label": "nan_accepted_as_number",
+      "description": "_require_number skips math.isfinite and accepts NaN/Inf",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_metrics_counter_validation_and_no_state_change",
+        "test_metrics_gauge_overwrite_and_validation",
+        "test_metrics_observe_validation_and_buckets_mismatch",
+        "test_tracer_start_span_validation_and_order",
+        "test_tracer_end_span_boundaries",
+        "test_log_emit_validation_and_record",
+        "test_log_query_filters_and_validation",
+        "test_log_error_rate_window_boundaries",
+        "test_alert_rule_validation",
+        "test_alert_state_machine_pending_firing_cooldown"
+      ]
+    },
+    {
+      "label": "whitespace_text_allowed",
+      "description": "_require_text only rejects empty strings, not whitespace-only strings",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_tracer_should_sample_deterministic",
+        "test_tracer_start_span_validation_and_order",
+        "test_tracer_spans_and_summary_semantics",
+        "test_log_emit_validation_and_record",
+        "test_alert_rule_validation"
+      ]
+    },
+    {
+      "label": "optional_text_unchecked",
+      "description": "_require_optional_text returns non-None values without validation",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_tracer_start_span_validation_and_order",
+        "test_log_emit_validation_and_record",
+        "test_log_query_filters_and_validation"
+      ]
+    },
+    {
+      "label": "metric_name_regex_loose",
+      "description": "metric name regex accepts any non-empty text",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_metrics_counter_validation_and_no_state_change",
+        "test_metrics_histogram_stats_unknown_and_isolation"
+      ]
+    },
+    {
+      "label": "label_name_regex_loose",
+      "description": "label name regex accepts any non-empty text",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_metrics_counter_validation_and_no_state_change",
+        "test_metrics_gauge_overwrite_and_validation",
+        "test_metrics_histogram_stats_unknown_and_isolation"
+      ]
+    },
+    {
+      "label": "labels_not_sorted",
+      "description": "_require_labels keeps insertion order instead of sorting label pairs",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_metrics_counter_accumulation_and_labels_canonicalisation"
+      ]
+    },
+    {
+      "label": "label_value_non_str_allowed",
+      "description": "_require_labels accepts non-str label values",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_metrics_counter_validation_and_no_state_change"
+      ]
+    },
+    {
+      "label": "buckets_allow_duplicates",
+      "description": "_require_buckets allows equal adjacent buckets",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_metrics_observe_validation_and_buckets_mismatch"
+      ]
+    },
+    {
+      "label": "buckets_accept_nonpositive",
+      "description": "_require_buckets accepts bucket values <= 0",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_metrics_observe_validation_and_buckets_mismatch"
+      ]
+    },
+    {
+      "label": "buckets_accept_non_sequence",
+      "description": "_require_buckets skips the list/tuple type check",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_metrics_observe_validation_and_buckets_mismatch"
+      ]
+    },
+    {
+      "label": "escape_double_quote_removed",
+      "description": "_escape_label_value does not escape double quotes",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_metrics_prometheus_text_format"
+      ]
+    },
+    {
+      "label": "escape_backslash_removed",
+      "description": "_escape_label_value does not escape backslashes",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_metrics_prometheus_text_format"
+      ]
+    },
+    {
+      "label": "escape_newline_removed",
+      "description": "_escape_label_value does not escape newlines",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_metrics_prometheus_text_format"
+      ]
+    },
+    {
+      "label": "fmt_no_round",
+      "description": "_fmt drops round(v, 9) and leaks float drift into text",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_metrics_histogram_stats_unknown_and_isolation",
+        "test_metrics_prometheus_text_sort_and_fmt"
+      ]
+    },
+    {
+      "label": "fmt_rounds_to_4",
+      "description": "_fmt rounds to 4 decimals instead of 9",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_metrics_prometheus_text_sort_and_fmt"
+      ]
+    },
+    {
+      "label": "fmt_integer_branch_disabled",
+      "description": "_fmt no longer collapses integer-valued floats to int text",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_metrics_histogram_stats_unknown_and_isolation",
+        "test_metrics_prometheus_text_format",
+        "test_metrics_prometheus_text_sort_and_fmt"
+      ]
+    },
+    {
+      "label": "fmt_int_keeps_float_repr",
+      "description": "_fmt returns str(float) instead of str(int) for integer values",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_metrics_histogram_stats_unknown_and_isolation",
+        "test_metrics_prometheus_text_format",
+        "test_metrics_prometheus_text_sort_and_fmt"
+      ]
+    },
+    {
+      "label": "label_le_placed_first",
+      "description": "_label_text puts the le= extra before the sorted labels",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_metrics_prometheus_text_format",
+        "test_metrics_prometheus_text_sort_and_fmt"
+      ]
+    },
+    {
+      "label": "label_block_dropped_without_key",
+      "description": "_label_text emits no braces when there are no labels even if le= is present",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_metrics_observe_validation_and_buckets_mismatch",
+        "test_metrics_prometheus_text_format",
+        "test_metrics_prometheus_text_sort_and_fmt"
+      ]
+    },
+    {
+      "label": "inc_allows_negative",
+      "description": "inc accepts a negative increment",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_metrics_counter_validation_and_no_state_change"
+      ]
+    },
+    {
+      "label": "inc_overwrites_instead_of_accumulates",
+      "description": "inc replaces the counter value instead of adding to it",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_metrics_counter_accumulation_and_labels_canonicalisation",
+        "test_metrics_prometheus_text_format",
+        "test_metrics_prometheus_text_sort_and_fmt"
+      ]
+    },
+    {
+      "label": "inc_returns_step",
+      "description": "inc returns the increment instead of the accumulated total",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_metrics_counter_accumulation_and_labels_canonicalisation"
+      ]
+    },
+    {
+      "label": "claim_does_not_bind_kind",
+      "description": "_claim forgets the metric kind binding",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_metrics_type_conflict_binding"
+      ]
+    },
+    {
+      "label": "claim_allows_conflict",
+      "description": "_claim allows mixing counter/gauge/histogram under one name",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_metrics_type_conflict_binding"
+      ]
+    },
+    {
+      "label": "gauge_rejects_negative",
+      "description": "set_gauge rejects negative gauge values",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_metrics_gauge_overwrite_and_validation",
+        "test_metrics_prometheus_text_sort_and_fmt"
+      ]
+    },
+    {
+      "label": "observe_allows_negative",
+      "description": "observe accepts a negative value_ms",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_metrics_observe_validation_and_buckets_mismatch"
+      ]
+    },
+    {
+      "label": "observe_bucket_strict_upper",
+      "description": "observe sends value_ms == bucket to the next bucket (strict <)",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_metrics_observe_bucket_boundaries_inclusive",
+        "test_metrics_observe_validation_and_buckets_mismatch",
+        "test_metrics_prometheus_text_format"
+      ]
+    },
+    {
+      "label": "observe_layout_mismatch_ignored",
+      "description": "observe silently ignores a different bucket layout for the same series",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_metrics_observe_validation_and_buckets_mismatch"
+      ]
+    },
+    {
+      "label": "observe_layout_same_rejected",
+      "description": "observe rejects a matching bucket layout instead of a mismatching one",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_metrics_observe_bucket_boundaries_inclusive",
+        "test_metrics_observe_validation_and_buckets_mismatch",
+        "test_metrics_histogram_stats_unknown_and_isolation",
+        "test_metrics_prometheus_text_format",
+        "test_metrics_prometheus_text_sort_and_fmt"
+      ]
+    },
+    {
+      "label": "observe_double_counts_without_break",
+      "description": "observe does not break after the matching bucket, double counting the sample",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_metrics_observe_bucket_boundaries_inclusive",
+        "test_metrics_observe_validation_and_buckets_mismatch",
+        "test_metrics_prometheus_text_format"
+      ]
+    },
+    {
+      "label": "observe_sum_overwritten",
+      "description": "observe stores the last value instead of accumulating the sum",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_metrics_observe_bucket_boundaries_inclusive",
+        "test_metrics_histogram_stats_unknown_and_isolation",
+        "test_metrics_prometheus_text_format",
+        "test_metrics_prometheus_text_sort_and_fmt"
+      ]
+    },
+    {
+      "label": "observe_count_overwritten",
+      "description": "observe always sets count to 1 instead of incrementing",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_metrics_observe_bucket_boundaries_inclusive",
+        "test_metrics_observe_validation_and_buckets_mismatch",
+        "test_metrics_histogram_stats_unknown_and_isolation",
+        "test_metrics_prometheus_text_format",
+        "test_metrics_prometheus_text_sort_and_fmt"
+      ]
+    },
+    {
+      "label": "observe_overflow_to_first_bucket",
+      "description": "observe puts values above the last bucket into the first bucket",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_metrics_observe_bucket_boundaries_inclusive",
+        "test_metrics_observe_validation_and_buckets_mismatch",
+        "test_metrics_prometheus_text_format"
+      ]
+    },
+    {
+      "label": "hist_stats_not_cumulative",
+      "description": "histogram_stats reports non-cumulative bucket counts",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_metrics_observe_bucket_boundaries_inclusive",
+        "test_metrics_observe_validation_and_buckets_mismatch"
+      ]
+    },
+    {
+      "label": "hist_stats_unknown_shape",
+      "description": "histogram_stats returns a non-empty bucket list for an unknown histogram",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_metrics_type_conflict_binding",
+        "test_metrics_histogram_stats_unknown_and_isolation"
+      ]
+    },
+    {
+      "label": "hist_stats_le_as_text",
+      "description": "histogram_stats returns le as formatted text instead of float",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_metrics_observe_bucket_boundaries_inclusive",
+        "test_metrics_observe_validation_and_buckets_mismatch"
+      ]
+    },
+    {
+      "label": "hist_stats_sum_rounded",
+      "description": "histogram_stats rounds the raw sum to 9 decimals",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_metrics_histogram_stats_unknown_and_isolation"
+      ]
+    },
+    {
+      "label": "hist_stats_inf_count_off_by_one",
+      "description": "histogram_stats +Inf bucket count is off by one",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_metrics_observe_bucket_boundaries_inclusive",
+        "test_metrics_observe_validation_and_buckets_mismatch"
+      ]
+    },
+    {
+      "label": "snapshot_counters_unsorted",
+      "description": "snapshot returns counters in insertion order instead of sorted",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_metrics_snapshot_sorted_and_isolated"
+      ]
+    },
+    {
+      "label": "snapshot_counters_labels_raw_tuple",
+      "description": "snapshot exposes the internal label tuple instead of a dict copy",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_metrics_counter_accumulation_and_labels_canonicalisation",
+        "test_metrics_counter_validation_and_no_state_change",
+        "test_metrics_snapshot_sorted_and_isolated"
+      ]
+    },
+    {
+      "label": "snapshot_gauges_unsorted",
+      "description": "snapshot returns gauges in insertion order instead of sorted",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_metrics_snapshot_sorted_and_isolated"
+      ]
+    },
+    {
+      "label": "snapshot_histograms_unsorted",
+      "description": "snapshot returns histograms in insertion order instead of sorted",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_metrics_snapshot_sorted_and_isolated"
+      ]
+    },
+    {
+      "label": "snapshot_hist_missing_stats",
+      "description": "snapshot histogram entries omit count/sum/buckets",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_metrics_snapshot_sorted_and_isolated"
+      ]
+    },
+    {
+      "label": "prometheus_gauge_value_int_cast",
+      "description": "prometheus_text truncates gauge values with int()",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_metrics_prometheus_text_sort_and_fmt"
+      ]
+    },
+    {
+      "label": "prometheus_hist_sum_int_cast",
+      "description": "prometheus_text truncates the histogram _sum with int()",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_metrics_histogram_stats_unknown_and_isolation",
+        "test_metrics_prometheus_text_format",
+        "test_metrics_prometheus_text_sort_and_fmt"
+      ]
+    },
+    {
+      "label": "prometheus_hist_count_uses_sum",
+      "description": "prometheus_text prints the sum in place of the _count",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_metrics_prometheus_text_format",
+        "test_metrics_prometheus_text_sort_and_fmt"
+      ]
+    },
+    {
+      "label": "prometheus_inf_label_wrong",
+      "description": "prometheus_text writes le=Inf instead of le=+Inf",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_metrics_observe_validation_and_buckets_mismatch",
+        "test_metrics_prometheus_text_format"
+      ]
+    },
+    {
+      "label": "prometheus_no_trailing_newline",
+      "description": "prometheus_text omits the trailing newline on non-empty output",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_metrics_prometheus_text_format"
+      ]
+    },
+    {
+      "label": "prometheus_empty_gets_newline",
+      "description": "prometheus_text returns a newline for an empty registry",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_metrics_prometheus_text_format"
+      ]
+    },
+    {
+      "label": "prometheus_bucket_not_cumulative",
+      "description": "prometheus_text prints non-cumulative bucket counts",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_metrics_observe_validation_and_buckets_mismatch",
+        "test_metrics_prometheus_text_format"
+      ]
+    },
+    {
+      "label": "tracer_max_spans_zero_allowed",
+      "description": "Tracer accepts max_spans = 0",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_tracer_constructor_validation"
+      ]
+    },
+    {
+      "label": "tracer_rate_zero_allowed",
+      "description": "Tracer accepts sample_rate = 0",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_tracer_constructor_validation"
+      ]
+    },
+    {
+      "label": "tracer_rate_one_rejected",
+      "description": "Tracer rejects sample_rate = 1.0",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_tracer_constructor_validation",
+        "test_tracer_should_sample_deterministic",
+        "test_tracer_start_span_validation_and_order",
+        "test_tracer_eviction_fifo_and_parent_rules",
+        "test_tracer_end_span_boundaries",
+        "test_tracer_spans_and_summary_semantics"
+      ]
+    },
+    {
+      "label": "sample_little_endian",
+      "description": "should_sample decodes the sha256 prefix as little-endian",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_tracer_should_sample_deterministic"
+      ]
+    },
+    {
+      "label": "sample_tail_bytes",
+      "description": "should_sample uses the last 8 digest bytes instead of the first 8",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_tracer_should_sample_deterministic"
+      ]
+    },
+    {
+      "label": "sample_mod_1000",
+      "description": "should_sample takes the bucket modulo 1000 instead of 10000",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_tracer_should_sample_deterministic"
+      ]
+    },
+    {
+      "label": "sample_le_instead_of_lt",
+      "description": "should_sample uses <= so bucket == threshold is sampled",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_tracer_should_sample_deterministic"
+      ]
+    },
+    {
+      "label": "sample_int_instead_of_round",
+      "description": "should_sample truncates rate*10000 with int() instead of round()",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_tracer_should_sample_deterministic"
+      ]
+    },
+    {
+      "label": "should_sample_skips_validation",
+      "description": "should_sample does not validate trace_id",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_tracer_should_sample_deterministic"
+      ]
+    },
+    {
+      "label": "start_span_duplicate_ignored",
+      "description": "start_span silently allows a duplicate (trace_id, span_id)",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_tracer_start_span_validation_and_order"
+      ]
+    },
+    {
+      "label": "duplicate_exception_arg_wrong",
+      "description": "DuplicateSpan carries trace_id instead of span_id",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_tracer_start_span_validation_and_order"
+      ]
+    },
+    {
+      "label": "unknown_parent_allows_ended",
+      "description": "start_span accepts an ended parent span",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_tracer_start_span_validation_and_order"
+      ]
+    },
+    {
+      "label": "unknown_parent_any_trace",
+      "description": "start_span looks up the parent across all traces",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_tracer_start_span_validation_and_order"
+      ]
+    },
+    {
+      "label": "eviction_picks_latest_started",
+      "description": "capacity eviction removes the span with the largest started_at instead of FIFO",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_tracer_eviction_fifo_and_parent_rules",
+        "test_tracer_spans_and_summary_semantics"
+      ]
+    },
+    {
+      "label": "eviction_condition_strict",
+      "description": "start_span only evicts when len > max_spans (one span too many)",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_tracer_eviction_fifo_and_parent_rules",
+        "test_tracer_spans_and_summary_semantics"
+      ]
+    },
+    {
+      "label": "eviction_keeps_span_dict",
+      "description": "capacity eviction pops the order queue but keeps the span entry",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_tracer_eviction_fifo_and_parent_rules",
+        "test_tracer_spans_and_summary_semantics"
+      ]
+    },
+    {
+      "label": "start_span_returns_internal_dict",
+      "description": "start_span returns the internal span dict instead of a copy",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_tracer_start_span_validation_and_order"
+      ]
+    },
+    {
+      "label": "start_span_name_not_validated",
+      "description": "start_span skips validation of the span name",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_tracer_start_span_validation_and_order"
+      ]
+    },
+    {
+      "label": "start_span_parent_id_not_validated",
+      "description": "start_span skips validation of parent_id",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_tracer_start_span_validation_and_order"
+      ]
+    },
+    {
+      "label": "end_span_unknown_silent",
+      "description": "end_span returns {} instead of raising UnknownSpan",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_tracer_eviction_fifo_and_parent_rules",
+        "test_tracer_end_span_boundaries"
+      ]
+    },
+    {
+      "label": "end_span_status_unchecked",
+      "description": "end_span accepts any status string",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_tracer_end_span_boundaries"
+      ]
+    },
+    {
+      "label": "end_span_now_before_allowed",
+      "description": "end_span accepts now before started_at",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_tracer_end_span_boundaries"
+      ]
+    },
+    {
+      "label": "end_span_equal_now_rejected",
+      "description": "end_span rejects now == started_at instead of allowing zero duration",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_tracer_end_span_boundaries"
+      ]
+    },
+    {
+      "label": "end_span_overwrites_on_second_call",
+      "description": "end_span lets a second call overwrite the first end",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_tracer_end_span_boundaries"
+      ]
+    },
+    {
+      "label": "duration_no_round",
+      "description": "end_span computes duration_ms without round(..., 3)",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_tracer_end_span_boundaries"
+      ]
+    },
+    {
+      "label": "duration_in_seconds",
+      "description": "end_span stores duration in seconds instead of milliseconds",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_tracer_end_span_boundaries",
+        "test_tracer_spans_and_summary_semantics"
+      ]
+    },
+    {
+      "label": "end_span_status_always_ok",
+      "description": "end_span always records status OK",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_tracer_end_span_boundaries",
+        "test_tracer_spans_and_summary_semantics"
+      ]
+    },
+    {
+      "label": "end_span_returns_internal_dict",
+      "description": "end_span returns the internal span dict instead of a copy",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_tracer_end_span_boundaries"
+      ]
+    },
+    {
+      "label": "spans_unsorted",
+      "description": "spans returns insertion order instead of (started_at, span_id) order",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_tracer_eviction_fifo_and_parent_rules",
+        "test_tracer_spans_and_summary_semantics"
+      ]
+    },
+    {
+      "label": "spans_tie_ignores_span_id",
+      "description": "spans sorts by started_at only, ignoring span_id ties",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_tracer_spans_and_summary_semantics"
+      ]
+    },
+    {
+      "label": "spans_returns_internal_dicts",
+      "description": "spans returns internal span dicts instead of copies",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_tracer_spans_and_summary_semantics"
+      ]
+    },
+    {
+      "label": "summary_unknown_silent",
+      "description": "trace_summary returns {} instead of raising UnknownTrace",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_tracer_spans_and_summary_semantics"
+      ]
+    },
+    {
+      "label": "summary_span_count_only_finished",
+      "description": "trace_summary counts only finished spans",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_tracer_spans_and_summary_semantics"
+      ]
+    },
+    {
+      "label": "summary_error_count_counts_ok",
+      "description": "trace_summary error_count counts OK spans instead of ERROR spans",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_tracer_spans_and_summary_semantics"
+      ]
+    },
+    {
+      "label": "summary_duration_includes_running",
+      "description": "trace_summary duration includes unfinished spans",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_tracer_spans_and_summary_semantics"
+      ]
+    },
+    {
+      "label": "summary_duration_no_round",
+      "description": "trace_summary duration_ms is not rounded to 3 decimals",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_tracer_spans_and_summary_semantics"
+      ]
+    },
+    {
+      "label": "root_tie_ignores_span_id",
+      "description": "root_span tie-break ignores span_id",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_tracer_spans_and_summary_semantics"
+      ]
+    },
+    {
+      "label": "root_ignores_parent",
+      "description": "root_span selection considers child spans too",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_tracer_spans_and_summary_semantics"
+      ]
+    },
+    {
+      "label": "log_level_unchecked",
+      "description": "emit accepts any level",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_log_emit_validation_and_record"
+      ]
+    },
+    {
+      "label": "log_level_case_insensitive",
+      "description": "emit upper-cases the level before validating",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_log_emit_validation_and_record"
+      ]
+    },
+    {
+      "label": "invalid_level_arg_stringified",
+      "description": "InvalidLevel carries str(level) instead of the original value",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_log_emit_validation_and_record"
+      ]
+    },
+    {
+      "label": "log_message_whitespace_allowed",
+      "description": "emit accepts whitespace-only messages",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_log_emit_validation_and_record"
+      ]
+    },
+    {
+      "label": "log_message_stripped",
+      "description": "emit stores message.strip() instead of the original message",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_log_emit_validation_and_record"
+      ]
+    },
+    {
+      "label": "log_record_key_now",
+      "description": "emit names the timestamp key now instead of ts",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_log_emit_validation_and_record",
+        "test_log_query_filters_and_validation",
+        "test_log_error_rate_window_boundaries",
+        "test_log_error_rate_float_drift_boundary"
+      ]
+    },
+    {
+      "label": "log_emit_returns_internal",
+      "description": "emit returns the internal record dict instead of a copy",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_log_emit_validation_and_record"
+      ]
+    },
+    {
+      "label": "query_level_unchecked",
+      "description": "query accepts an unknown level filter",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_log_query_filters_and_validation"
+      ]
+    },
+    {
+      "label": "query_since_exclusive",
+      "description": "query treats since as exclusive",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_log_query_filters_and_validation"
+      ]
+    },
+    {
+      "label": "query_until_exclusive",
+      "description": "query treats until as exclusive",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_log_query_filters_and_validation"
+      ]
+    },
+    {
+      "label": "query_trace_filter_removed",
+      "description": "query ignores the trace_id filter",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_log_emit_validation_and_record",
+        "test_log_query_filters_and_validation"
+      ]
+    },
+    {
+      "label": "query_sorted_by_ts",
+      "description": "query returns records sorted by ts instead of emit order",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_log_query_filters_and_validation"
+      ]
+    },
+    {
+      "label": "query_returns_internal",
+      "description": "query returns internal record dicts instead of copies",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_log_query_filters_and_validation"
+      ]
+    },
+    {
+      "label": "error_rate_left_inclusive",
+      "description": "error_rate window includes ts == now - window_sec",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_log_error_rate_window_boundaries",
+        "test_log_error_rate_float_drift_boundary"
+      ]
+    },
+    {
+      "label": "error_rate_right_open",
+      "description": "error_rate window excludes ts == now",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_log_error_rate_window_boundaries",
+        "test_log_error_rate_float_drift_boundary"
+      ]
+    },
+    {
+      "label": "error_rate_no_round9",
+      "description": "error_rate computes cutoff without round(..., 9)",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_log_error_rate_float_drift_boundary"
+      ]
+    },
+    {
+      "label": "error_rate_empty_returns_one",
+      "description": "error_rate returns 1.0 for an empty window",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_log_error_rate_window_boundaries"
+      ]
+    },
+    {
+      "label": "error_rate_round2",
+      "description": "error_rate rounds to 2 decimals instead of 4",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_log_error_rate_window_boundaries"
+      ]
+    },
+    {
+      "label": "error_rate_window_zero_allowed",
+      "description": "error_rate accepts window_sec = 0",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_log_error_rate_window_boundaries"
+      ]
+    },
+    {
+      "label": "error_rate_denominator_errors_only",
+      "description": "error_rate counts only ERROR records in the window denominator",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_log_error_rate_window_boundaries"
+      ]
+    },
+    {
+      "label": "stats_omits_unused_levels",
+      "description": "stats omits levels with zero count",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_log_emit_validation_and_record",
+        "test_log_stats_order_and_counts"
+      ]
+    },
+    {
+      "label": "stats_reversed_order",
+      "description": "stats returns level keys in reversed order",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_log_stats_order_and_counts"
+      ]
+    },
+    {
+      "label": "alert_comparator_unchecked",
+      "description": "AlertEvaluator accepts any comparator",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_alert_rule_validation"
+      ]
+    },
+    {
+      "label": "alert_threshold_missing_silent",
+      "description": "AlertEvaluator does not report a missing threshold as ValueError",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_alert_rule_validation"
+      ]
+    },
+    {
+      "label": "alert_for_sec_negative_allowed",
+      "description": "AlertEvaluator accepts a negative for_sec",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_alert_rule_validation"
+      ]
+    },
+    {
+      "label": "alert_cooldown_negative_allowed",
+      "description": "AlertEvaluator accepts a negative cooldown_sec",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_alert_rule_validation"
+      ]
+    },
+    {
+      "label": "alert_rules_not_normalized",
+      "description": "AlertEvaluator.rules stores the raw input rule dict",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_alert_rule_validation"
+      ]
+    },
+    {
+      "label": "alert_for_sec_default_one",
+      "description": "AlertEvaluator defaults for_sec to 1 instead of 0",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_alert_rule_validation"
+      ]
+    },
+    {
+      "label": "alert_cooldown_default_one",
+      "description": "AlertEvaluator defaults cooldown_sec to 1 instead of 0",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_alert_rule_validation"
+      ]
+    },
+    {
+      "label": "evaluate_ge_used_for_gt",
+      "description": "evaluate uses >= even for the strict > comparator",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_alert_state_machine_pending_firing_cooldown"
+      ]
+    },
+    {
+      "label": "evaluate_gt_used_for_ge",
+      "description": "evaluate uses > even for the >= comparator",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_alert_state_machine_pending_firing_cooldown",
+        "test_alert_float_drift_and_cooldown_zero"
+      ]
+    },
+    {
+      "label": "evaluate_pending_since_reset_each_call",
+      "description": "evaluate restarts pending_since on every pending call",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_alert_state_machine_pending_firing_cooldown",
+        "test_alert_float_drift_and_cooldown_zero",
+        "test_alert_reset_retrigger_and_clock_backwards"
+      ]
+    },
+    {
+      "label": "evaluate_for_boundary_strict",
+      "description": "evaluate requires now - pending_since > for_sec (strict) instead of >==",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_alert_state_machine_pending_firing_cooldown",
+        "test_alert_float_drift_and_cooldown_zero",
+        "test_alert_reset_retrigger_and_clock_backwards"
+      ]
+    },
+    {
+      "label": "evaluate_for_no_round9",
+      "description": "evaluate compares now - pending_since without round(..., 9)",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_alert_float_drift_and_cooldown_zero"
+      ]
+    },
+    {
+      "label": "evaluate_cooldown_boundary_strict",
+      "description": "evaluate suppresses when now - last_fired == cooldown_sec",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_alert_state_machine_pending_firing_cooldown",
+        "test_alert_float_drift_and_cooldown_zero",
+        "test_alert_reset_retrigger_and_clock_backwards"
+      ]
+    },
+    {
+      "label": "evaluate_cooldown_no_round9",
+      "description": "evaluate compares now - last_fired without round(..., 9)",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_alert_float_drift_and_cooldown_zero"
+      ]
+    },
+    {
+      "label": "evaluate_refire_does_not_update_last_fired",
+      "description": "evaluate does not refresh last_fired when re-firing after cooldown",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_alert_float_drift_and_cooldown_zero"
+      ]
+    },
+    {
+      "label": "evaluate_first_fire_does_not_set_last_fired",
+      "description": "evaluate does not record last_fired on the pending -> FIRING transition",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_alert_state_machine_pending_firing_cooldown",
+        "test_alert_float_drift_and_cooldown_zero",
+        "test_alert_reset_retrigger_and_clock_backwards"
+      ]
+    },
+    {
+      "label": "evaluate_reset_keeps_pending_since",
+      "description": "evaluate resets state to OK but keeps pending_since",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_alert_state_machine_pending_firing_cooldown",
+        "test_alert_reset_retrigger_and_clock_backwards"
+      ]
+    },
+    {
+      "label": "evaluate_reset_state_not_ok",
+      "description": "evaluate clears pending_since on reset but leaves state PENDING/FIRING",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_alert_state_machine_pending_firing_cooldown",
+        "test_alert_reset_retrigger_and_clock_backwards"
+      ]
+    },
+    {
+      "label": "evaluate_suppressed_writes_state",
+      "description": "evaluate stores SUPPRESSED as the internal state",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_alert_state_machine_pending_firing_cooldown"
+      ]
+    },
+    {
+      "label": "evaluate_unknown_alert_unchecked",
+      "description": "evaluate does not raise UnknownAlert for an unregistered name",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_alert_state_machine_pending_firing_cooldown"
+      ]
+    },
+    {
+      "label": "evaluate_number_validation_skipped",
+      "description": "evaluate coerces value/now with float() instead of validating them",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_alert_state_machine_pending_firing_cooldown"
+      ]
+    },
+    {
+      "label": "state_unknown_unchecked",
+      "description": "state() does not raise UnknownAlert for an unregistered name",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_alert_state_machine_pending_firing_cooldown"
+      ]
+    },
+    {
+      "label": "slo_negative_total_allowed",
+      "description": "slo_error_budget accepts a negative total_requests",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_slo_error_budget_validation_order"
+      ]
+    },
+    {
+      "label": "slo_negative_failed_allowed",
+      "description": "slo_error_budget accepts a negative failed_requests",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_slo_error_budget_validation_order"
+      ]
+    },
+    {
+      "label": "slo_invalid_counts_silent",
+      "description": "slo_error_budget does not raise InvalidCounts when failed > total",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_slo_error_budget_validation_order"
+      ]
+    },
+    {
+      "label": "slo_invalid_counts_message",
+      "description": "InvalidCounts carries a different message",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_slo_error_budget_validation_order"
+      ]
+    },
+    {
+      "label": "slo_target_bp_low",
+      "description": "slo_error_budget accepts target_bp = 0",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_slo_error_budget_validation_order"
+      ]
+    },
+    {
+      "label": "slo_target_bp_high",
+      "description": "slo_error_budget accepts target_bp = 10001",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_slo_error_budget_validation_order"
+      ]
+    },
+    {
+      "label": "slo_allowed_round_instead_of_floor",
+      "description": "allowed_failed rounds instead of integer floor division",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_slo_error_budget_formulas_and_examples"
+      ]
+    },
+    {
+      "label": "slo_exhausted_strict",
+      "description": "exhausted is False when remaining == 0",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_slo_error_budget_formulas_and_examples"
+      ]
+    },
+    {
+      "label": "slo_burn_zero_allowed_division",
+      "description": "burn_rate divides by allowed_failed even when it is 0",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_slo_error_budget_formulas_and_examples",
+        "test_slo_error_budget_validation_order"
+      ]
+    },
+    {
+      "label": "slo_burn_round2",
+      "description": "burn_rate rounds to 2 decimals instead of 4",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_slo_error_budget_formulas_and_examples"
+      ]
+    },
+    {
+      "label": "slo_achieved_round_instead_of_floor",
+      "description": "achieved_bp rounds instead of integer floor division",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_slo_error_budget_formulas_and_examples"
+      ]
+    },
+    {
+      "label": "slo_achieved_zero_total_zero",
+      "description": "achieved_bp is 0 instead of 10000 when total_requests == 0",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_slo_error_budget_formulas_and_examples",
+        "test_slo_error_budget_validation_order"
+      ]
+    },
+    {
+      "label": "slo_total_type_unchecked",
+      "description": "total_requests skips the integer type check",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_slo_error_budget_validation_order"
+      ]
+    },
+    {
+      "label": "slo_bp_type_unchecked",
+      "description": "target_bp skips the integer type check",
+      "module": "app/game_observability.py",
+      "status": "killed",
+      "returncode": 1,
+      "failed_tests": [
+        "test_slo_error_budget_validation_order"
+      ]
+    }
+  ]
+}

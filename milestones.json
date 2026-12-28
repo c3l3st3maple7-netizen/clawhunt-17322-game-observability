@@ -1,0 +1,116 @@
+{
+  "task_id": "17322",
+  "title": "游戏后端可观测性建设：带标签指标与直方图分桶、Prometheus 文本、父子 Span 追踪、日志关联与告警冷却、SLO 错误预算",
+  "estimate_hours": 18,
+  "milestones": [
+    {
+      "id": "M1",
+      "name": "环境与规格骨架",
+      "depends_on": [],
+      "checkpoint": "Python ≥ 3.12、任务包文件齐全；task.yaml / instruction.md / validate_structure.py 通过；app.game_observability 可导入且 3 常量、7 异常、5 类 1 函数齐全",
+      "check": "python3 environment/check_env.py && python3 scripts/validate_structure.py",
+      "est_minutes": 90
+    },
+    {
+      "id": "M2",
+      "name": "带标签指标注册表与直方图",
+      "depends_on": [
+        "M1"
+      ],
+      "checkpoint": "指标名/标签校验与规范化；counter/gauge/histogram 类型绑定；桶上界等号归桶与 +Inf；桶布局不可变；snapshot 排序与副本；prometheus_text 确定性行、_fmt、标签转义、le=+Inf/_sum/_count",
+      "check": "python3 -m pytest tests/test_outputs.py -k 'metrics' -q",
+      "est_minutes": 90
+    },
+    {
+      "id": "M3",
+      "name": "父子 Span 追踪",
+      "depends_on": [
+        "M1"
+      ],
+      "checkpoint": "sha256 前 8 字节大端 % 10000 采样口径；DuplicateSpan/UnknownParent/UnknownSpan/UnknownTrace；FIFO 容量淘汰；首次结束写 duration_ms（round 3 位）；spans 按 (started_at, span_id) 排序；trace_summary 五键与根选择",
+      "check": "python3 -m pytest tests/test_outputs.py -k 'tracer' -q",
+      "est_minutes": 90
+    },
+    {
+      "id": "M4",
+      "name": "日志关联与错误率窗口",
+      "depends_on": [
+        "M1"
+      ],
+      "checkpoint": "InvalidLevel 与空消息校验；记录键含 ts；query 含等号过滤且保持 emit 顺序；error_rate 左开右闭 (round(now-window,9), now]、空窗口 0.0、round 4 位；stats 四键顺序",
+      "check": "python3 -m pytest tests/test_outputs.py -k 'log' -q",
+      "est_minutes": 90
+    },
+    {
+      "id": "M5",
+      "name": "告警状态机与 SLO 错误预算",
+      "depends_on": [
+        "M1"
+      ],
+      "checkpoint": "规则校验与规范化、公共属性 rules；OK/PENDING/FIRING 转移、for_sec 与 cooldown_sec 等号边界、round(...,9) 漂移、SUPPRESSED 返回值不回写状态、重置语义；slo_error_budget 校验顺序、allowed/remaining/exhausted/burn_rate/achieved_bp 公式与边界",
+      "check": "python3 -m pytest tests/test_outputs.py -k 'alert or slo' -q",
+      "est_minutes": 90
+    },
+    {
+      "id": "M6",
+      "name": "判分测试、变异、审计与文档",
+      "depends_on": [
+        "M2",
+        "M3",
+        "M4",
+        "M5"
+      ],
+      "checkpoint": "空提交失败、参考解全量通过、≥50 个语义变异体全部被杀 (kill_rate 1.0)、ruff/mypy 0、模型试做与反作弊审计 completed/passed、遥测 6 行 × 8 字段、结构校验 ok:true",
+      "check": "sh scripts/run.sh",
+      "est_minutes": 150
+    }
+  ],
+  "edges": [
+    {
+      "from": "M1",
+      "to": "M2"
+    },
+    {
+      "from": "M1",
+      "to": "M3"
+    },
+    {
+      "from": "M1",
+      "to": "M4"
+    },
+    {
+      "from": "M1",
+      "to": "M5"
+    },
+    {
+      "from": "M2",
+      "to": "M6"
+    },
+    {
+      "from": "M3",
+      "to": "M6"
+    },
+    {
+      "from": "M4",
+      "to": "M6"
+    },
+    {
+      "from": "M5",
+      "to": "M6"
+    }
+  ],
+  "telemetry": {
+    "fields": [
+      "milestone_id",
+      "timestamp",
+      "started_at",
+      "finished_at",
+      "wait_ms",
+      "tokens_in",
+      "tokens_out",
+      "agent_turns"
+    ],
+    "log_path": "docs/run-telemetry.jsonl",
+    "note": "每个里程碑记录开始/结束时间戳、等待时长(wait_ms)与 token 用量；缺失任一字段检查点判失败。"
+  }
+}

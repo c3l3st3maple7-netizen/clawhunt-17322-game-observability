@@ -1,0 +1,26 @@
+id: 17322
+name: "游戏后端可观测性建设：带标签指标与直方图分桶、Prometheus 文本、父子 Span 追踪、日志关联与告警冷却、SLO 错误预算"
+version: "1.0"
+format: harbor
+difficulty: expert
+task_type: "可观测性建设"
+domain: "游戏后端"
+horizon: ultra-long-horizon
+estimated_hours: 18
+timeout_hours: 72
+language: zh-CN
+runtime:
+  python: "3.12"
+  database: none
+  network: none
+  packages: [pytest, ruff, mypy, PyYAML]
+instruction: instruction.md
+milestones: milestones.json
+solution: solution/solve.sh
+tests: tests/test_outputs.py
+entrypoint: scripts/run.sh
+grading:
+  reference_must_pass: true
+  empty_must_fail: true
+  min_kill_rate: 1.0
+tags: [harbor, observability, game-backend, ultra-long-horizon, verification]
